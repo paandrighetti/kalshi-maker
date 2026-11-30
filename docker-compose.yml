@@ -35,7 +35,7 @@ services:
     env_file: .env
     command: ["kmaker", "report", "--loop", "--hour", "7"]
     restart: unless-stopped
-    mem_limit: 400m
+    mem_limit: 1500m  # 400m until 30 November 2026, too small once the paper record had grown (README, Decision)
     volumes:
       - ./data:/data
       - ./reports:/reports

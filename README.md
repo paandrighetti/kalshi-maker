@@ -9,6 +9,9 @@ left for a maker who is last in the queue or has to improve the price to be firs
 tens of seconds, and pays Kalshi's maker fees, on trades that none of these studies used. Then
 it runs that maker forward on paper.
 
+**Status: closed on 30 November 2026.** The backtest found seven candidate pairs; the forward
+paper test on new outcomes confirmed neither variant (see Decision).
+
 It follows a negative result on Polymarket's 15-minute crypto markets, where the flow is fast
 and informed and the fills that empty their price level lose. Kalshi's non-sports markets
 (mentions, entertainment, weather, economics, politics) have a slower, more retail flow, and the
@@ -38,7 +41,19 @@ The backtest wrote its decision on 24 September 2026 under the unchanged pre-reg
 holdout, added to the same file on 26 September 2026, runs the same statistics on another
 twelfth of the hours of the same markets: all seven qualifying pairs stay positive, six with
 t >= 2, and none is contradicted. It tests the sampling of trades, not new outcomes, and
-decides nothing. The forward paper test reports in `reports/FORWARD.md` on the server.
+decides nothing.
+
+The forward paper test ended on 30 November 2026 and confirmed neither variant. PENNY was
+abandoned on 2 November (day 39), its mean negative at -0.57 cents per contract over 380 settled
+events. JOIN ended inconclusive at its final look on 30 November (day 67): 4,513 settled events in
+118 clusters, 0.34 cents per contract, t = 1.06 against the 2.28 required, wild cluster bootstrap
+p = 0.145 (reported only). The final look came after day 60 because the reporter, limited to
+400 MB, was killed for lack of memory at every daily run from 17 November; the rule takes the
+first report on or after day 60, and that report was produced as soon as the failure was found,
+with 1.5 GB and the same code. The final report, the status file and the record of the kills are
+copied with their SHA-256 in [pm-edge-report](https://github.com/paandrighetti/pm-edge-report)
+(`sources/kalshi-20261130T0720Z/`), whose section 6 analyses them. The paper maker and the
+reporter were stopped once both statuses were final; their data is kept.
 
 ## What runs
 
